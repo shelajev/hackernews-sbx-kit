@@ -1,0 +1,20 @@
+# syntax=docker/sandbox-kit:3
+schemaVersion: "3"
+kind: mixin
+displayName: Hacker News
+description: Review launch feedback in sandbox Chromium using public Hacker News pages.
+sourceUrl: https://github.com/shelajev/hackernews-sbx-kit
+licenses: [Apache-2.0]
+version: "0.1.0"
+requires:
+  - chromium
+capabilities:
+  - type: com.docker.sandbox/network-policy@1
+    config:
+      runtime:
+        allow:
+          - news.ycombinator.com:443
+          - hn.algolia.com:443
+  - type: com.docker.sandbox/agent-context@1
+    config:
+      contentFile: ./context.md
